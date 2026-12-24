@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171c5a">
+  <title>Start Motors | Motos em Salvador</title>
+  <style>
+    :root {
+      --ink: #171c5a;
+      --ink-2: #20286f;
+      --lime: #94e600;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font: 17px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 980px; margin: auto; padding-inline: 20px; }
+    header {
+      min-height: 620px;
+      display: grid;
+      align-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(148,230,0,.12), transparent 28rem),
+        linear-gradient(135deg, #12174a 0%, #242c78 100%);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -180px;
+      height: 300px;
+      border-radius: 50%;
+      background: var(--lime);
+      transform: rotate(-4deg);
+      opacity: .06;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: -.05em;
+      font-size: 2.2rem;
+    }
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--lime);
+      border-radius: 50%;
+      color: var(--lime);
+      font-size: 1.7rem;
+    }
+    h1, h2, h3 {
+      line-height: 1.05;
+      margin-top: 0;
+      font-style: italic;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 18px auto;
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    h2 {
+      color: var(--lime);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-transform: uppercase;
+      letter-spacing: -.035em;
+    }
+    header p {
+      margin: 0 0 28px;
+      font-size: 1.15rem;
+      opacity: .86;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin: 4px;
+      padding: 11px 22px;
+      border: 2px solid var(--lime);
+      background: var(--lime);
+      color: #111;
+      text-decoration: none;
+      font-weight: 900;
+      transform: skewX(-7deg);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button span { transform: skewX(7deg); }
+    .button:hover { transform: skewX(-7deg) translateY(-3px); background: #aaff00; }
+    .button.secondary { background: transparent; color: var(--lime); }
+    section { padding: 76px 0; border-top: 4px solid var(--lime); }
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+    .photo {
+      min-height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(155deg, transparent 55%, rgba(148,230,0,.28)),
+        linear-gradient(135deg, #3f4692, #11164c);
+      position: relative;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .photo::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: 8%;
+      bottom: 18px;
+      border: 28px solid #0b0d27;
+      border-radius: 50%;
+      box-shadow: 420px 0 0 -28px #0b0d27, 420px 0 0 0 #94e600;
+      opacity: .9;
+    }
+    .photo::after {
+      content: "START MOTORS";
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      color: var(--lime);
+      font-weight: 950;
+      font-style: italic;
+      letter-spacing: -.04em;
+    }
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .bike-card {
+      background: #242b70;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .bike-card .bike-art {
+      height: 190px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      background:
+        linear-gradient(145deg, transparent 48%, rgba(148,230,0,.18)),
+        radial-gradient(circle at 50% 52%, #555d9a 0 12%, #1e245f 13%);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      font-style: italic;
+      color: #8790c8;
+      font-size: 1.2rem;
+    }
+    .bike-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+    .bike-card p { opacity: .82; margin: 0 0 16px; }
+    .hours { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .day {
+      background: #242b70;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .day strong { display: block; color: var(--lime); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .contact-box {
+      background: #242b70;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    footer { text-align: center; padding: 28px 20px 36px; opacity: .72; font-size: .85rem; }
+    @media (max-width: 760px) {
+      header { min-height: 560px; }
+      .hero-card, .contact-grid { grid-template-columns: 1fr; }
+      .photo { min-height: 280px; }
+      .hours { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark">SM</span><span>START MOTORS</span></div>
+      <h1>Sua próxima moto está aqui</h1>
+      <p>Venda e troca em Pau da Lima, Salvador</p>
+      <a class="button" href="https://wa.me/5571992224914?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Start%20Motors." target="_blank" rel="noopener"><span>Chamar no WhatsApp</span></a>
+      <a class="button secondary" href="#estoque"><span>Ver motos</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap hero-card">
+        <div class="photo" role="img" aria-label="Fachada da Start Motors"></div>
+        <div>
+          <h2>Venha ver de perto</h2>
+          <p>Motos e carros expostos na loja. Quer trocar o seu? Fale com a gente.</p>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Start+Motors+R.+Ismar+Araujo+5+Salvador" target="_blank" rel="noopener"><span>Ver no mapa</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="estoque">
+      <div class="wrap">
+        <h2>Motos disponíveis</h2>
+        <div class="stock-grid" id="stock">
+          <article class="bike-card">
+            <div class="bike-art">YAMAHA MT</div>
+            <h3>Yamaha MT</h3>
+            <p>Consulte ano e preço.</p>
+            <a class="button" href="https://wa.me/5571992224914?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Yamaha%20MT." target="_blank" rel="noopener"><span>Perguntar sobre esta moto</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Horários</h2>
+        <div class="hours">
+          <div class="day"><strong>Segunda a sexta</strong>8h às 18h</div>
+          <div class="day"><strong>Sábado</strong>8h às 16h</div>
+          <div class="day"><strong>Domingo</strong>Fechado</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap contact-grid">
+        <div class="contact-box">
+          <h2>Onde estamos</h2>
+          <p>R. Ismar Araújo, 05<br>Pau da Lima, Salvador - BA<br>41237-375</p>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Start+Motors+R.+Ismar+Araujo+5+Salvador" target="_blank" rel="noopener"><span>Abrir no Google Maps</span></a>
+        </div>
+        <div class="contact-box">
+          <h2>Contato</h2>
+          <p>WhatsApp<br><strong>(71) 99222-4914</strong></p>
+          <a class="button" href="tel:+5571992224914"><span>Ligar agora</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Modelo de proposta criado por Filipe</footer>
+</body>
+</html>

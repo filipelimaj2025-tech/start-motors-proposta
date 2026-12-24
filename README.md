@@ -1,2 +1,3 @@
-# start-motors-proposta
-Proposta de site para a Start Motors
+# Start Motors
+
+Proposta de site publicada para a Start Motors.
